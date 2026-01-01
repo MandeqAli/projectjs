@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Clinic Queue System</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js"></script>
+  </head>
+  <body>
+    <!-- DASHBOARD PAGE -->
+    <div id="dashboardPage">
+      <div class="header">
+        <div class="header-left">
+          <h1>Clinic Queue System</h1>
+          <small>Manage patient flow efficiently</small>
+        </div>
+        <div class="header-right">
+          <button id="showAddPatient" class="btn primary">+ Add Patient</button>
+          <button id="resetBtn" class="btn light">Reset Day</button>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="grid">
+          <div class="card now">
+            <h3>NOW SERVING</h3>
+            <div class="now-number" id="nowNumber">–</div>
+            <div id="nowName"></div>
+            <span id="nowTag" class="tag" style="display: none"></span
+            ><br /><br />
+            <button id="nextBtn" class="btn danger">Next Patient</button>
+          </div>
+
+          <div class="card queue-status">
+            <h3>Queue Status</h3>
+            <div class="stats">
+              <div><small>Total</small><br /><strong id="total">0</strong></div>
+              <div>
+                <small>Emergency</small><br /><strong id="emg">0</strong>
+              </div>
+              <div>
+                <small>Alert</small><br /><strong style="color: #b02a37"
+                  >⚠</strong
+                >
+              </div>
+            </div>
+
+            <p>Emergency <strong id="emgCount">0</strong></p>
+            <div class="bar">
+              <div id="emgBar" class="bar-danger" style="width: 0%"></div>
+            </div>
+
+            <p>Elderly <strong id="eldCount">0</strong></p>
+            <div class="bar">
+              <div id="eldBar" class="bar-warning" style="width: 0%"></div>
+            </div>
+
+            <p>Normal <strong id="normCount">0</strong></p>
+          </div>
+        </div>
+
+        <div class="card next-queue">
+          <h3>Next in Queue</h3>
+          <div id="queueList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADD PATIENT PAGE -->
+    <div id="addPatientPage" style="display: none">
+      <div class="header">
+        <div class="header-left">
+          <h1>Clinic Queue System</h1>
+          <small>Add Patient</small>
+        </div>
+        <div class="header-right">
+          <button id="showAddPatient" class="btn primary">+ Add Patient</button>
+          <button id="resetBtn" class="btn light">Reset Day</button>
+        </div>
+      </div>
+
+      <div class="container">
+        <!-- Add Patient Form -->
+        <div class="card form-card">
+          <label>Patient Name</label>
+          <input id="patientName" placeholder="Enter patient name" />
+
+          <label>Priority Level</label>
+          <div class="priority">
+            <button>Emergency</button>
+            <button>Elderly</button>
+            <button class="active">Normal</button>
+          </div>
+
+          <div class="actions">
+            <button id="savePatient" class="btn primary">Add Patient</button>
+            <button id="cancelBtnBottom" class="btn light">Cancel</button>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="card now">
+            <h3>NOW SERVING</h3>
+            <div class="now-number" id="nowNumberAdd">–</div>
+            <div id="nowNameAdd"></div>
+            <span id="nowTagAdd" class="tag" style="display: none"></span
+            ><br /><br />
+            <button id="nextBtnAdd" class="btn danger">Next Patient</button>
+          </div>
+
+          <div class="card queue-status">
+            <h3>Queue Status</h3>
+            <div class="stats">
+              <div>
+                <small>Total</small><br /><strong id="totalAdd">0</strong>
+              </div>
+              <div>
+                <small>Emergency</small><br /><strong id="emgAdd">0</strong>
+              </div>
+              <div>
+                <small>Alert</small><br /><strong style="color: #b02a37"
+                  >⚠</strong
+                >
+              </div>
+            </div>
+
+            <p>Emergency <strong id="emgCountAdd">0</strong></p>
+            <div class="bar">
+              <div id="emgBarAdd" class="bar-danger" style="width: 0%"></div>
+            </div>
+
+            <p>Elderly <strong id="eldCountAdd">0</strong></p>
+            <div class="bar">
+              <div id="eldBarAdd" class="bar-warning" style="width: 0%"></div>
+            </div>
+
+            <p>Normal <strong id="normCountAdd">0</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
