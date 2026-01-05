@@ -3,8 +3,6 @@
   font-family: "Bricolage Grotesque", Arial, sans-serif;
   margin: 0;
   padding: 0;
-  line-height: 1.5;
-  letter-spacing: 0.25px;
 }
 
 body {
@@ -27,26 +25,8 @@ body {
 }
 
 .header-left {
-  flex: 1;
   text-align: center;
-}
-
-.header-left h1 {
-  font-size: 28px;
-  color: black;
-  font-weight: 800;
-}
-
-.header-left small {
-  display: block;
-  font-size: 13px;
-  color: #666;
-  margin-top: 4px;
-}
-
-.header-right {
-  display: flex;
-  gap: 10px;
+  flex: 1;
 }
 
 .btn {
@@ -61,11 +41,9 @@ body {
   background: #0b5d7e;
   color: #fff;
 }
-
 .light {
   background: #eee;
 }
-
 .danger {
   background: #b02a37;
   color: #fff;
@@ -81,12 +59,9 @@ body {
 }
 
 .card h3 {
-  font-size: 22px;
-  font-weight: 700;
-  margin: -20px -20px 15px -20px;
+  margin: -20px -20px 15px;
   padding: 12px 20px;
   background: lightblue;
-  color: black;
   border-radius: 10px 10px 0 0;
 }
 
@@ -100,7 +75,6 @@ body {
   text-align: center;
   border: 2px solid #cfe6ee;
 }
-
 .now-number {
   font-size: 72px;
   color: #0b5d7e;
@@ -118,12 +92,10 @@ body {
   background: #f8d7da;
   color: #842029;
 }
-
 .elderly {
   background: #fff3cd;
   color: #664d03;
 }
-
 .normal {
   background: #cfe6ee;
   color: #0b5d7e;
@@ -140,12 +112,10 @@ body {
   border-radius: 10px;
   margin-bottom: 15px;
 }
-
 .bar-danger {
   background: #b02a37;
   height: 100%;
 }
-
 .bar-warning {
   background: #f0ad4e;
   height: 100%;
@@ -182,20 +152,16 @@ body {
   flex: 1;
   padding: 12px;
   border: 1px solid #ccc;
-  background: #fff;
-  font-weight: 600;
 }
 
 .priority button.emergency.active {
   background: #b02a37;
   color: #fff;
 }
-
 .priority button.elderly.active {
   background: #f0ad4e;
   color: #000;
 }
-
 .priority button.normal.active {
   background: #0b5d7e;
   color: #fff;
