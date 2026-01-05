@@ -1,33 +1,35 @@
 document.addEventListener("DOMContentLoaded", () => {
 
-  let queue = [];
-  let counter = 1;
+  let queue = JSON.parse(localStorage.getItem("queue")) || [];
+  let counter = JSON.parse(localStorage.getItem("counter")) || 1;
   let priority = "normal";
 
   const dashboard = document.getElementById("dashboardPage");
   const addPage = document.getElementById("addPatientPage");
-
   const nameInput = document.getElementById("patientName");
   const queueList = document.getElementById("queueList");
 
-  // Show Add Patient page
+  function saveData() {
+    localStorage.setItem("queue", JSON.stringify(queue));
+    localStorage.setItem("counter", JSON.stringify(counter));
+  }
+
   document.getElementById("showAddPatient").onclick = () => {
     dashboard.style.display = "none";
     addPage.style.display = "block";
   };
 
-  // Cancel button
   document.getElementById("cancelBtnBottom").onclick = () => {
     nameInput.value = "";
     priority = "normal";
     addPage.style.display = "none";
     dashboard.style.display = "block";
+
     document.querySelectorAll(".priority button")
       .forEach(b => b.classList.remove("active"));
-    document.querySelector(".priority .active").classList.add("active");
+    document.querySelector(".priority .normal").classList.add("active");
   };
 
-  // Select priority
   document.querySelectorAll(".priority button").forEach(btn => {
     btn.onclick = () => {
       document.querySelectorAll(".priority button")
@@ -37,18 +39,31 @@ document.addEventListener("DOMContentLoaded", () => {
     };
   });
 
-  // Save patient
   document.getElementById("savePatient").onclick = () => {
-    if (!nameInput.value.trim()) return alert("Enter patient name");
+  const name = nameInput.value.trim();
 
-    queue.push({ id: counter++, name: nameInput.value, priority });
-    nameInput.value = "";
-    addPage.style.display = "none";
-    dashboard.style.display = "block";
-    updateUI();
-  };
+  if (!name) return alert("Enter patient name");
 
-  // Next patient
+  // CHECK DUPLICATE NAME
+  const exists = queue.some(
+    p => p.name.toLowerCase() === name.toLowerCase()
+  );
+
+  if (exists) {
+    alert("This patient already exists in the queue");
+    return;
+  }
+
+  queue.push({ id: counter++, name, priority });
+  saveData();
+
+  nameInput.value = "";
+  addPage.style.display = "none";
+  dashboard.style.display = "block";
+  updateUI();
+};
+
+
   document.getElementById("nextBtn").onclick = () => {
     if (!queue.length) return;
 
@@ -58,6 +73,8 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     const p = queue.shift();
+    saveData();
+
     document.getElementById("nowNumber").textContent = p.id;
     document.getElementById("nowName").textContent = p.name;
 
@@ -69,67 +86,37 @@ document.addEventListener("DOMContentLoaded", () => {
     updateUI();
   };
 
-  // Reset day
   document.getElementById("resetBtn").onclick = () => {
     queue = [];
     counter = 1;
-    document.getElementById("nowNumber").textContent = "–";
-    document.getElementById("nowName").textContent = "";
-    document.getElementById("nowTag").style.display = "none";
+    localStorage.clear();
     updateUI();
   };
 
   function updateUI() {
-    const emgCount = queue.filter(p => p.priority === "emergency").length;
-    const eldCount = queue.filter(p => p.priority === "elderly").length;
-    const normCount = queue.filter(p => p.priority === "normal").length;
+  const emgCount = queue.filter(p => p.priority === "emergency").length;
+  const eldCount = queue.filter(p => p.priority === "elderly").length;
+  const normCount = queue.filter(p => p.priority === "normal").length;
 
-    // ===== Dashboard Stats =====
-    document.getElementById("emgCount").textContent = emgCount;
-    document.getElementById("eldCount").textContent = eldCount;
-    document.getElementById("normCount").textContent = normCount;
-    document.getElementById("total").textContent = queue.length;
-    document.getElementById("emg").textContent = emgCount;
+  // Top stats
+  document.getElementById("total").textContent = queue.length;
+  document.getElementById("emg").textContent = emgCount;
 
-    // Add Patient Page Stats
-    if(document.getElementById("nowNumberAdd")) {
-      document.getElementById("nowNumberAdd").textContent = document.getElementById("nowNumber").textContent;
-      document.getElementById("nowNameAdd").textContent = document.getElementById("nowName").textContent;
+  // Detailed queue status
+  document.getElementById("emgCount").textContent = emgCount;
+  document.getElementById("eldCount").textContent = eldCount;
+  document.getElementById("normCount").textContent = normCount;
 
-      const tagAdd = document.getElementById("nowTagAdd");
-      const tagMain = document.getElementById("nowTag");
-      tagAdd.style.display = tagMain.style.display;
-      tagAdd.className = tagMain.className;
-      tagAdd.textContent = tagMain.textContent;
+  // Queue list
+  queueList.innerHTML = "";
+  queue.forEach(p => {
+    queueList.innerHTML += `
+      <div class="queue-item">
+        <strong>#${p.id} ${p.name}</strong>
+        <span class="tag ${p.priority}">${p.priority}</span>
+      </div>`;
+  });
+}
 
-      document.getElementById("emgCountAdd").textContent = emgCount;
-      document.getElementById("eldCountAdd").textContent = eldCount;
-      document.getElementById("normCountAdd").textContent = normCount;
-      document.getElementById("totalAdd").textContent = queue.length;
-      document.getElementById("emgAdd").textContent = emgCount;
-
-      const total = queue.length || 1;
-      document.getElementById("emgBarAdd").style.width = ((emgCount / total) * 100) + "%";
-      document.getElementById("eldBarAdd").style.width = ((eldCount / total) * 100) + "%";
-    }
-
-    // Queue list
- queueList.innerHTML = "";
-queue.forEach((p, index) => {
-  queueList.innerHTML += `
-    <div class="queue-item">
-      <div>
-        <strong><span class="queue-number">#${p.id}</span> ${p.name}</strong><br>
-        <small>${p.priority.charAt(0).toUpperCase() + p.priority.slice(1)}</small>
-      </div>
-      <span class="tag ${p.priority}">${p.priority}</span>
-    </div>`;
-});
-
-    // Main progress bars
-    const total = queue.length || 1;
-    document.getElementById("emgBar").style.width = ((emgCount / total) * 100) + "%";
-    document.getElementById("eldBar").style.width = ((eldCount / total) * 100) + "%";
-  }
-
+  updateUI();
 });

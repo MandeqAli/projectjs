@@ -41,7 +41,6 @@ body {
 .header-left small {
   display: block;
   font-size: 13px;
-  font-weight: 400;
   color: #666;
   margin-top: 4px;
 }
@@ -49,30 +48,15 @@ body {
 .header-right {
   display: flex;
   gap: 10px;
-  min-width: 160px;
-  justify-content: flex-end;
 }
 
-.header-right .btn {
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  padding: 10px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-}
 
 .btn {
   padding: 10px 16px;
   border: none;
   border-radius: 6px;
-  cursor: pointer;
   font-weight: 600;
-  letter-spacing: 0.5px;
-  transition: all 0.2s ease;
-}
-
-.btn:hover {
-  opacity: 0.9;
+  cursor: pointer;
 }
 
 .primary {
@@ -96,40 +80,17 @@ body {
   border-radius: 10px;
   border: 1px solid #ddd;
   padding: 20px;
-  margin-bottom: 20px;
   margin-top: 30px;
-  font-weight: 400;
-  /* height: 300px; */
 }
 
 .card h3 {
   font-size: 22px;
   font-weight: 700;
-  margin: 0 -20px 15px -20px; 
+  margin: -20px -20px 15px -20px;
   padding: 12px 20px;
-  color: rgb(48, 154, 189);
-  border-top-left-radius: 10px;
-  border-top-right-radius: 10px;
-}
-
-
-.card.queue-status h3{
+  background: lightblue;
   color: black;
-}
-.card.next-queue h3{
-    color: black;
-}
-.card.now h3 {
-  text-align: left;
-  background-color: lightblue; 
-}
-
-.card.queue-status h3 {
-  background-color: lightblue; 
-}
-
-.card.next-queue h3 {
-  background-color: lightblue; 
+  border-radius: 10px 10px 0 0;
 }
 
 
@@ -143,15 +104,14 @@ body {
 .now {
   text-align: center;
   border: 2px solid #cfe6ee;
-  padding: 20px;
 }
 
 .now-number {
   font-size: 72px;
   color: #0b5d7e;
   font-weight: 800;
-  margin-bottom: 10px;
 }
+
 
 .tag {
   padding: 5px 12px;
@@ -160,25 +120,45 @@ body {
   font-weight: 600;
 }
 
-.emergency { background: #f8d7da; color: #842029; }
-.elderly { background: #fff3cd; color: #664d03; }
-.normal  { background: #cfe6ee; color: #0b5d7e; }
+.emergency {
+  background: #f8d7da;
+  color: #842029;
+}
+
+.elderly {
+  background: #fff3cd;
+  color: #664d03;
+}
+
+.normal {
+  background: #cfe6ee;
+  color: #0b5d7e;
+}
 
 
 .stats {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 15px;
-  font-weight: 500;
 }
 
-.bar { height: 6px; background: #eee; border-radius: 10px; margin-bottom: 15px; }
-.bar-danger { height: 100%; background: #b02a37; border-radius: 10px; }
-.bar-warning { height: 100%; background: #f0ad4e; border-radius: 10px; }
+.bar {
+  height: 6px;
+  background: #eee;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
 
+.bar-danger {
+  background: #b02a37;
+  height: 100%;
+}
+
+.bar-warning {
+  background: #f0ad4e;
+  height: 100%;
+}
 
 #queueList {
-  min-height: 200px;
   max-height: 300px;
   overflow-y: auto;
 }
@@ -188,26 +168,15 @@ body {
   justify-content: space-between;
   padding: 12px 0;
   border-bottom: 1px solid #eee;
-  width: 100%;
-}
-
-.queue-item strong {
-  font-weight: 600;
-  font-size: 15px;
-}
-
-.queue-item small {
-  font-size: 12px;
-  color: #888;
 }
 
 
 .form-card input {
   width: 100%;
   padding: 12px;
-  margin: 20px 0 20px;
-  border: 1px solid #ccc;
+  margin: 20px 0;
   border-radius: 6px;
+  border: 1px solid #ccc;
   background: #eef6f8;
 }
 
@@ -222,10 +191,23 @@ body {
   padding: 12px;
   border: 1px solid #ccc;
   background: #fff;
-  font-weight: 500;
+  font-weight: 600;
 }
 
-.priority .active {
+
+.priority button.emergency.active {
+  background: #b02a37;
+  color: #fff;
+}
+
+
+.priority button.elderly.active {
+  background: #f0ad4e;
+  color: #000;
+}
+
+
+.priority button.normal.active {
   background: #0b5d7e;
   color: #fff;
 }
@@ -233,10 +215,4 @@ body {
 .actions {
   display: flex;
   gap: 20px;
-}
-
-.queue-number {
-  color: #0b5d7e;
-  font-weight: 700;
-  margin-right: 4px;
 }
